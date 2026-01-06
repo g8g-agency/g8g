@@ -1,200 +1,246 @@
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-
-const designSteps = [
-    {
-        id: 0,
-        badge: "The Goal",
-        title: "Results Driven Design",
-        description: "", // Video only
-        gradient: "from-gray-500/20 to-slate-500/20",
-    },
-    {
-        id: 1,
-        badge: "Phase 01",
-        title: "Research Backed",
-        description: "We dive deep into user behavior, market trends, and competitor analysis. This data-first approach ensures every design decision solves a real problem and drives measurable business growth.",
-        gradient: "from-blue-500/20 to-purple-500/20",
-    },
-    {
-        id: 2,
-        badge: "Phase 02",
-        title: "Complete Process",
-        description: "From initial low-fidelity wireframes to polished, high-fidelity prototypes, we craft intuitive user journeys. Our holistic process ensures your brand's digital presence is seamless, engaging, and premium.",
-        gradient: "from-emerald-500/20 to-teal-500/20",
-    },
-    {
-        id: 3,
-        badge: "Phase 03",
-        title: "Dev Ready",
-        description: "We bridge the gap between design and development. By delivering pixel-perfect systems, comprehensive style guides, and detailed specifications, we ensure developers build faster and stay true to the vision.",
-        gradient: "from-orange-500/20 to-red-500/20",
-    },
-    {
-        id: 4,
-        badge: "Phase 04",
-        title: "User Tested",
-        description: (
-            <div className="flex w-full divide-x divide-white/20 mt-6">
-                <div className="flex-1 flex flex-col pr-4">
-                    <span className="text-5xl font-bold text-orange-500">50+</span>
-                    <span className="text-sm text-gray-400 uppercase tracking-wider mt-2">User Tests</span>
-                </div>
-                <div className="flex-1 flex flex-col px-4">
-                    <span className="text-5xl font-bold text-orange-500">80%</span>
-                    <span className="text-sm text-gray-400 uppercase tracking-wider mt-2">Fewer Revisions</span>
-                </div>
-                <div className="flex-1 flex flex-col pl-4">
-                    <span className="text-5xl font-bold text-orange-500">3x</span>
-                    <span className="text-sm text-gray-400 uppercase tracking-wider mt-2">Faster Market</span>
-                </div>
-            </div>
-        ),
-        gradient: "from-pink-500/20 to-rose-500/20",
-    },
-];
+import React, { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { MoveRight } from "lucide-react";
+import { TheProblem } from "@/components/product-strategy/TheProblem";
+import { ProductStrategyCombined } from "@/components/product-strategy/ProductStrategyCombined";
+import { ProcessTour } from "@/components/product-strategy/ProcessTour";
+import { ProjectShowcase } from "@/components/product-strategy/ProjectShowcase";
+import { StrategyFAQ } from "@/components/product-strategy/StrategyFAQ";
+import { NextSteps } from "@/components/product-strategy/NextSteps";
 
 const ProductDesignStickyScroll = () => {
     // We need a ref for the ENTIRE component (Hero + Scroll)
     const containerRef = useRef<HTMLDivElement>(null);
 
-    // We also need a specific ref for the "Split View" section to track its steps
+    // We also need a specific ref for the "Split View" section to track its sticky behavior context if needed
     const splitSectionRef = useRef<HTMLDivElement>(null);
 
-    const { scrollYProgress } = useScroll({
-        target: splitSectionRef, // Track steps relative to the split section only
-        offset: ["start start", "end end"],
-    });
+    // 3D Tilt Logic
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
 
-    const [activeStep, setActiveStep] = useState(0);
+    const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
+    const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
 
-    // Map scroll of the SPLIT section to steps
-    useEffect(() => {
-        const unsubscribe = scrollYProgress.on("change", (latest) => {
-            const stepCount = designSteps.length;
-            const stepSize = 1 / stepCount;
+    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
+    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
 
-            // If we haven't reached the split section (latest < 0), stick to 0
-            if (latest < 0) {
-                setActiveStep(0);
-                return;
-            }
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        const xPct = mouseX / width - 0.5;
+        const yPct = mouseY / height - 0.5;
+        x.set(xPct);
+        y.set(yPct);
+    };
 
-            const currentStep = Math.min(
-                Math.floor(latest / stepSize),
-                stepCount - 1
-            );
-            setActiveStep(currentStep);
-        });
-        return () => unsubscribe();
-    }, [scrollYProgress]);
+    const handleMouseLeave = () => {
+        x.set(0);
+        y.set(0);
+    };
 
     return (
         <div ref={containerRef} className="relative bg-black w-full">
 
             {/* ==============================================
-             HERO SECTION (Full Screen, Centered)
+             HERO SECTION (Full Screen, Left Aligned)
            ============================================== */}
-            <div className="h-screen w-full flex flex-col items-center justify-center p-8 text-center relative z-10 bg-black">
-                {/* Background Glow */}
-                <div className="absolute inset-0 radial-glow opacity-20 pointer-events-none" />
+            {/* ==============================================
+             HERO SECTION (Full Screen, Left Aligned)
+           ============================================== */}
+            {/* ==============================================
+             HERO SECTION (Forced Responsive Structure)
+           ============================================== */}
+            <section className="min-h-screen flex items-center bg-black">
+                <div className="w-full px-4 sm:px-6 lg:px-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="max-w-4xl"
-                >
-                    <span className="block text-sm md:text-base font-medium tracking-wider mb-6 text-muted-foreground uppercase">
-                        Designing & Building What Matters
-                    </span>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight text-white mb-6">
-                        Your Product Journey Starts Here
-                    </h1>
-                </motion.div>
-            </div>
+                        {/* LEFT: TEXT */}
+                        <div>
+                            <p className="text-xs sm:text-sm uppercase tracking-widest text-[#888888] font-semibold mb-6">
+                                Designed for founders, built for growth
+                            </p>
+
+                            <h1 className="mt-4 text-4xl sm:text-5xl lg:text-7xl font-sans font-medium leading-tight text-white mb-8">
+                                Building Without Strategy<br />
+                                Is Just Expensive Guessing
+                            </h1>
+
+                            <p className="mt-4 text-base sm:text-lg text-[#888888] max-w-xl leading-relaxed mb-8">
+                                Strategic product planning that turns ideas into market-ready solutions — validated, prioritized, and ready to build
+                            </p>
+
+                            <div className="mt-6 flex flex-wrap gap-4">
+                                <button className="px-6 py-3 rounded-full bg-[#FF5F15] text-white text-sm font-bold uppercase tracking-widest transition-all hover:bg-[#FF5F15]/90 hover:shadow-lg hover:scale-[1.02] flex items-center gap-2">
+                                    Let's Talk <MoveRight className="w-4 h-4 ml-1" />
+                                </button>
+                                <button className="px-6 py-3 rounded-full border border-white/5 bg-[#1C1C1E] text-white text-sm font-bold uppercase tracking-widest transition-all hover:bg-[#2C2C2E] hover:scale-[1.02] flex items-center gap-2">
+                                    View Our Cases <MoveRight className="w-4 h-4 ml-1" />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* RIGHT: IMAGE / 3D COMPONENT */}
+                        <div className="flex justify-center lg:justify-end w-full">
+                            <div
+                                className="relative digital-twin-box flex w-full h-[400px] lg:h-[600px] items-center justify-center lg:justify-end select-none mt-10 lg:mt-0"
+                                onMouseMove={handleMouseMove}
+                                onMouseLeave={handleMouseLeave}
+                            >
+                                {/* Floating Glass Card (Main Element) */}
+                                <div className="animate-float relative z-10 perspective-1000">
+                                    <motion.div
+                                        style={{ rotateX, rotateY, rotateZ: 0 }}
+                                        className="w-80 h-[420px] rounded-3xl relative preserve-3d transition-transform duration-100 hover:shadow-2xl hover:shadow-cyan-500/20"
+                                    >
+                                        {/* Glass Material */}
+                                        <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-white/5 to-transparent backdrop-blur-xl rounded-3xl border border-white/20 shadow-2xl shadow-blue-900/20" />
+
+                                        {/* Inner Glow/Highlight */}
+                                        <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+
+                                        {/* Card Content Skeleton */}
+                                        <div className="absolute inset-6 flex flex-col gap-4">
+                                            {/* Header */}
+                                            <div className="flex items-center gap-3 mb-4">
+                                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                                                    <div className="w-4 h-4 bg-white rounded-full opacity-90" />
+                                                </div>
+                                                <div className="h-3 w-24 bg-white/20 rounded-full" />
+                                            </div>
+
+                                            {/* Body Lines */}
+                                            <div className="space-y-3">
+                                                <div className="h-2 w-full bg-linear-to-r from-white/10 to-transparent rounded-full" />
+                                                <div className="h-2 w-3/4 bg-white/10 rounded-full" />
+                                                <div className="h-2 w-5/6 bg-white/10 rounded-full" />
+                                            </div>
+
+                                            {/* Abstract Visualization Area */}
+                                            <div className="flex-1 rounded-xl bg-black/20 border border-white/5 relative overflow-hidden mt-2 group-hover:border-primary/30 transition-colors">
+                                                <div className="absolute inset-0 bg-gradient-to-t from-blue-500/10 to-transparent opacity-50" />
+                                                {/* Animated Bar Chart mockup */}
+                                                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between h-20 gap-2">
+                                                    <div className="w-full bg-blue-500/40 rounded-t-sm h-[40%] animate-pulse" />
+                                                    <div className="w-full bg-blue-500/60 rounded-t-sm h-[70%] animate-pulse delay-75" />
+                                                    <div className="w-full bg-primary/60 rounded-t-sm h-[50%] animate-pulse delay-150" />
+                                                    <div className="w-full bg-blue-500/40 rounded-t-sm h-[80%] animate-pulse delay-100" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Floating "Notification" Badge */}
+                                        <div className="absolute -right-6 top-10 bg-zinc-900/90 backdrop-blur-md border border-white/20 px-4 py-2 rounded-xl shadow-xl animate-[bounce_3s_infinite] flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                                            <span className="text-xs font-mono text-white/80">System Active</span>
+                                        </div>
+
+                                    </motion.div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
 
 
             {/* ==============================================
              SPLIT VIEW SECTION (Sticky Left, Scroll Right)
            ============================================== */}
-            <div ref={splitSectionRef} className="flex flex-col lg:flex-row relative">
+            <div ref={splitSectionRef} className="flex flex-col lg:flex-row relative z-20 bg-black">
 
-                {/* LEFT COLUMN - STICKY TITLE */}
-                <div className="hidden lg:flex w-1/2 h-screen sticky top-0 items-center justify-center p-16 border-r border-white/10 bg-black z-20">
-                    {/* Content Container */}
-                    <div className="w-full max-w-xl relative z-10">
-                        <motion.div
-                            key={activeStep}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            transition={{ duration: 0.4, ease: "easeOut" }}
-                        >
-                            <span className="text-primary font-mono text-base tracking-widest mb-6 block uppercase">
-                                {designSteps[activeStep].badge}
-                            </span>
-                            <h2 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
-                                {designSteps[activeStep].title}
-                            </h2>
-                        </motion.div>
+                <div className="hidden lg:flex w-1/2 h-screen sticky top-0 items-center justify-center border-r border-white/10 bg-black z-20 px-10">
+                    <div className="w-full aspect-[3/2] rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl relative bg-zinc-900">
+                        <video
+                            src="/videos/Strategy.mp4"
+                            className="w-full h-full object-cover opacity-80"
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                        />
+
+
                     </div>
-
-                    {/* Background Gradient for Active Step */}
-                    <motion.div
-                        key={`bg-${activeStep}`}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 0.2 }}
-                        transition={{ duration: 0.8 }}
-                        className={`absolute inset-0 bg-gradient-to-br ${designSteps[activeStep].gradient} pointer-events-none z-0`}
-                    />
                 </div>
 
                 {/* RIGHT COLUMN - SCROLLING CONTENT */}
-                <div className="w-full lg:w-1/2 bg-black relative z-10">
-                    {designSteps.map((step, index) => (
-                        <div
-                            key={step.id}
-                            className="h-screen flex items-center justify-center p-8 md:p-16 border-b border-white/5 last:border-0"
-                        >
-                            <div className="max-w-xl">
-                                {/* Mobile Only Title */}
-                                <div className="lg:hidden mb-8">
-                                    <span className="text-primary font-mono text-sm tracking-widest mb-2 block uppercase">
-                                        {step.badge}
-                                    </span>
-                                    <h3 className="text-3xl font-bold text-white mb-4">
-                                        {step.title}
-                                    </h3>
+                <div className="w-full lg:w-1/2 flex flex-col justify-start p-6 md:p-8 lg:p-10 text-left pt-20 pb-20 bg-black relative z-10">
+                    <h2 className="text-2xl lg:text-5xl font-medium text-white mb-6 leading-tight">
+                        We build MVPs that launch in 10 weeks <br /> and scale to millions.
+                    </h2>
+
+                    <div className="space-y-16">
+                        {/* Competitive Edge */}
+                        <div>
+                            <h3 className="text-sm font-medium text-zinc-500 mb-6 uppercase tracking-widest">
+                                Our Competitive Edge
+                            </h3>
+                            <div className="grid grid-cols-2">
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8 border-r border-b border-white/10">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">30%</span>
+                                    <span className="text-sm text-zinc-500 text-center">Faster turnaround</span>
                                 </div>
-
-                                {/* Reduced Font Size (text-lg md:text-xl) */}
-                                {step.description && (
-                                    <div className="text-xl md:text-2xl text-gray-300 leading-relaxed font-light mb-8">
-                                        {step.description}
-                                    </div>
-                                )}
-
-                                {/* VIDEO 1 PLACEHOLDER: Only show for "The Goal" (id: 0) */}
-                                {step.id === 0 && (
-                                    <div className="w-full aspect-video bg-black rounded-xl border border-white/10 flex items-center justify-center overflow-hidden">
-                                        <video
-                                            className="w-full h-full object-cover"
-                                            src="/videos/design-process.mp4"
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                        />
-                                    </div>
-                                )}
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8 border-b border-white/10">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">20-40%</span>
+                                    <span className="text-sm text-zinc-500 text-center">Lower pricing</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8 border-r border-white/10">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">90%+</span>
+                                    <span className="text-sm text-zinc-500 text-center">On-time delivery</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">6</span>
+                                    <span className="text-sm text-zinc-500 text-center">Global Markets</span>
+                                </div>
                             </div>
                         </div>
-                    ))}
+
+                        {/* Client Success */}
+                        <div>
+                            <h3 className="text-sm font-medium text-zinc-500 mb-6 uppercase tracking-widest">
+                                Client Success
+                            </h3>
+                            <div className="grid grid-cols-2">
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8 border-r border-b border-white/10">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">$85k+</span>
+                                    <span className="text-sm text-zinc-500 text-center">Avg. project value</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8 border-b border-white/10">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">10-20</span>
+                                    <span className="text-sm text-zinc-500 text-center">Screens per app</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8 border-r border-white/10">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">3-48w</span>
+                                    <span className="text-sm text-zinc-500 text-center">Project timeline</span>
+                                </div>
+                                <div className="flex flex-col items-center justify-center p-4 md:p-8">
+                                    <span className="text-3xl md:text-5xl font-medium text-white mb-2">4.9/5</span>
+                                    <span className="text-sm text-zinc-500 text-center">Client satisfaction</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
+
+            {/* ==============================================
+             WHITE THEME CONTENT EXPANSION
+           ============================================== */}
+            <div className="bg-white text-black relative z-30 rounded-t-[3rem] -mt-10 shadow-[0_-50px_100px_rgba(0,0,0,0.5)]">
+                <TheProblem />
+                <ProductStrategyCombined />
+                <ProcessTour />
+                <ProjectShowcase />
+                <StrategyFAQ />
+                <NextSteps />
+            </div>
+
         </div>
     );
 };

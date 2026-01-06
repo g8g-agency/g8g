@@ -31,7 +31,7 @@ const ServiceTierSection = ({
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className={`text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}
+                        className={`text-4xl md:text-5xl font-medium mb-6 bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}
                     >
                         {title}
                     </motion.h2>
@@ -78,7 +78,7 @@ const ServiceTierSection = ({
                                 whileInView={{ opacity: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 + 0.1 }}
-                                className="text-2xl font-bold mb-6 tracking-tight"
+                                className="text-2xl font-medium mb-6 tracking-tight"
                             >
                                 {tier.name}
                             </motion.h3>

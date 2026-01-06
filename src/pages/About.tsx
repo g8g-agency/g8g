@@ -27,7 +27,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
+              className="text-4xl md:text-6xl lg:text-7xl font-medium mb-6"
             >
               About <span className="text-primary">g8g</span> ♾
             </motion.h1>
@@ -53,7 +53,7 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-                className="text-3xl md:text-4xl font-bold mb-6"
+                className="text-3xl md:text-4xl font-medium mb-6"
               >
                 Our Story
               </motion.h2>
@@ -113,7 +113,7 @@ const About = () => {
                     >
                       <Target className="h-12 w-12 text-primary mb-4" />
                     </motion.div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-white transition-colors">Our Mission</h3>
+                    <h3 className="text-2xl font-medium mb-4 group-hover:text-white transition-colors">Our Mission</h3>
                     <p className="text-muted-foreground group-hover:text-foreground/80 transition-colors">
                       To empower innovators by transforming their ideas into exceptional products that drive real business results. We make world-class product development accessible, fast, and reliable.
                     </p>
@@ -136,7 +136,7 @@ const About = () => {
                     >
                       <Eye className="h-12 w-12 text-primary mb-4" />
                     </motion.div>
-                    <h3 className="text-2xl font-bold mb-4 group-hover:text-white transition-colors">Our Vision</h3>
+                    <h3 className="text-2xl font-medium mb-4 group-hover:text-white transition-colors">Our Vision</h3>
                     <p className="text-muted-foreground group-hover:text-foreground/80 transition-colors">
                       To be the go-to partner for turning ideas into products that scale from MVP to millions of users. We envision a world where great ideas become great products, infinitely ♾.
                     </p>
@@ -164,7 +164,7 @@ const About = () => {
               >
                 <Users className="h-16 w-16 text-primary mx-auto mb-4" />
               </motion.div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Our Team</h2>
+              <h2 className="text-3xl md:text-4xl font-medium mb-4">Our Team</h2>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                 A passionate group of designers, developers, and strategists dedicated to bringing your vision to life
               </p>
@@ -223,7 +223,7 @@ const About = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              className="text-3xl md:text-5xl font-bold mb-4"
+              className="text-3xl md:text-5xl font-medium mb-4"
             >
               Ready to Work{" "}
               <span className="text-foreground">

@@ -82,7 +82,7 @@ const ProcessCard = ({
           {/* Left Side - Step Info */}
           <div className="flex flex-col justify-center">
             <motion.div
-              className="text-7xl md:text-8xl font-bold text-primary/20 mb-4"
+              className="text-7xl md:text-8xl font-medium text-primary/20 mb-4"
               animate={{ opacity: isActive ? 0.3 : 0.15 }}
               transition={{ duration: 0.5 }}
             >
@@ -97,7 +97,7 @@ const ProcessCard = ({
               {icon}
             </motion.div>
 
-            <h2 className="text-4xl md:text-5xl font-bold mb-3 text-foreground">
+            <h2 className="text-4xl md:text-5xl font-medium mb-3 text-foreground">
               {title}
             </h2>
 
