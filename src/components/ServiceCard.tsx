@@ -42,7 +42,7 @@ const ServiceCard = ({
                 <div className="mb-6">
                     <div className="flex items-start justify-between mb-3">
                         <div className="flex-1">
-                            <h3 className="text-3xl md:text-4xl font-bold text-foreground group-hover:text-white transition-colors duration-300 mb-2">
+                            <h3 className="text-3xl md:text-4xl font-medium text-foreground group-hover:text-white transition-colors duration-300 mb-2">
                                 {title}
                             </h3>
                             <p className="text-lg md:text-xl text-muted-foreground group-hover:text-secondary-foreground/80 transition-colors">
@@ -51,7 +51,7 @@ const ServiceCard = ({
                         </div>
                         <div className="ml-4 flex-shrink-0">
                             <div className="text-right">
-                                <div className="text-2xl md:text-3xl font-bold text-foreground bg-secondary px-4 py-2 rounded-xl border border-border group-hover:bg-white/10 group-hover:text-white transition-colors">
+                                <div className="text-2xl md:text-3xl font-medium text-foreground bg-secondary px-4 py-2 rounded-xl border border-border group-hover:bg-white/10 group-hover:text-white transition-colors">
                                     {pricing}
                                 </div>
                             </div>

@@ -5,11 +5,12 @@ interface SparkleButtonProps {
     to: string;
     children: React.ReactNode;
     className?: string;
+    onClick?: () => void;
 }
 
-const SparkleButton = ({ to, children, className = "" }: SparkleButtonProps) => {
+const SparkleButton = ({ to, children, className = "", onClick }: SparkleButtonProps) => {
     return (
-        <Link to={to} className="sparkle-button-wrapper">
+        <Link to={to} className="sparkle-button-wrapper" onClick={onClick}>
             <button className={`sparkle-button ${className}`}>
                 <div className="dots_border"></div>
                 <svg

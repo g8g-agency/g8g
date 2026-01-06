@@ -50,7 +50,7 @@ const FAQ = () => {
                     >
                         <span className="mr-2">?</span> FAQs
                     </motion.div>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-b from-foreground via-primary to-foreground/60">
+                    <h2 className="text-4xl md:text-5xl font-medium mb-4 bg-clip-text text-transparent bg-gradient-to-b from-foreground via-primary to-foreground/60">
                         Questions? We've got answers
                     </h2>
                     <p className="text-muted-foreground">

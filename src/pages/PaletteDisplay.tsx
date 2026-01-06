@@ -49,7 +49,7 @@ const PaletteDisplay = () => {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h1 className="text-5xl font-bold mb-6">Product Design System</h1>
+                        <h1 className="text-5xl font-medium mb-6">Product Design System</h1>
                         <p className="text-xl text-muted-foreground">
                             A minimalist palette based on the <span className="text-foreground font-semibold">60-30-10</span> rule.
                         </p>
@@ -65,8 +65,8 @@ const PaletteDisplay = () => {
                             viewport={{ once: true }}
                             className="p-8 rounded-3xl bg-white border border-border shadow-sm"
                         >
-                            <h2 className="text-6xl font-bold mb-4 text-border">60%</h2>
-                            <h3 className="text-2xl font-bold mb-2">Primary (Background)</h3>
+                            <h2 className="text-6xl font-medium mb-4 text-border">60%</h2>
+                            <h3 className="text-2xl font-medium mb-2">Primary (Background)</h3>
                             <p className="text-muted-foreground">
                                 White space to create breathing room, focus, and a clean modern aesthetic. Used for backgrounds and negative space.
                             </p>
@@ -80,8 +80,8 @@ const PaletteDisplay = () => {
                             transition={{ delay: 0.1 }}
                             className="p-8 rounded-3xl bg-secondary text-secondary-foreground border border-border/10 shadow-lg"
                         >
-                            <h2 className="text-6xl font-bold mb-4 text-white/20">30%</h2>
-                            <h3 className="text-2xl font-bold mb-2">Secondary (Content)</h3>
+                            <h2 className="text-6xl font-medium mb-4 text-white/20">30%</h2>
+                            <h3 className="text-2xl font-medium mb-2">Secondary (Content)</h3>
                             <p className="text-white/70">
                                 Black for typography, ui elements, and high-contrast boundaries. Ensures readability and structure.
                             </p>
@@ -95,8 +95,8 @@ const PaletteDisplay = () => {
                             transition={{ delay: 0.2 }}
                             className="p-8 rounded-3xl bg-primary text-white shadow-lg shadow-orange-500/20"
                         >
-                            <h2 className="text-6xl font-bold mb-4 text-white/30">10%</h2>
-                            <h3 className="text-2xl font-bold mb-2">Accent (Action)</h3>
+                            <h2 className="text-6xl font-medium mb-4 text-white/30">10%</h2>
+                            <h3 className="text-2xl font-medium mb-2">Accent (Action)</h3>
                             <p className="text-white/90">
                                 Vibrant Orange to guide user attention, confirm actions, and highlight critical information.
                             </p>
@@ -107,7 +107,7 @@ const PaletteDisplay = () => {
 
                 {/* Color Swatches */}
                 <section>
-                    <h2 className="text-3xl font-bold mb-10">Color Palette</h2>
+                    <h2 className="text-3xl font-medium mb-10">Color Palette</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                         <ColorSwatch
                             color="bg-[#ffffff] border-gray-200"
@@ -162,30 +162,30 @@ const PaletteDisplay = () => {
 
                 {/* Interactive Mockup */}
                 <section className="py-12 border-t border-border">
-                    <h2 className="text-3xl font-bold mb-10">Real Usage Example</h2>
+                    <h2 className="text-3xl font-medium mb-10">Real Usage Example</h2>
 
                     <div className="grid md:grid-cols-2 gap-12 items-center">
 
                         {/* Guide */}
                         <div className="space-y-6">
                             <div className="flex gap-4 items-start">
-                                <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center font-bold flex-shrink-0">1</div>
+                                <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center font-medium flex-shrink-0">1</div>
                                 <div>
-                                    <h4 className="font-bold">Clear Hierarchy</h4>
+                                    <h4 className="font-medium">Clear Hierarchy</h4>
                                     <p className="text-muted-foreground">Black text on white background offers maximum readability. Orange is used sparingly for the primary action.</p>
                                 </div>
                             </div>
                             <div className="flex gap-4 items-start">
-                                <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold flex-shrink-0">2</div>
+                                <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-medium flex-shrink-0">2</div>
                                 <div>
-                                    <h4 className="font-bold">Action-Oriented</h4>
+                                    <h4 className="font-medium">Action-Oriented</h4>
                                     <p className="text-muted-foreground">The "Get Started" button uses the accent color to immediately draw the eye.</p>
                                 </div>
                             </div>
                             <div className="flex gap-4 items-start">
-                                <div className="w-8 h-8 rounded-full bg-white border border-border text-foreground flex items-center justify-center font-bold flex-shrink-0">3</div>
+                                <div className="w-8 h-8 rounded-full bg-white border border-border text-foreground flex items-center justify-center font-medium flex-shrink-0">3</div>
                                 <div>
-                                    <h4 className="font-bold">Subtle Depth</h4>
+                                    <h4 className="font-medium">Subtle Depth</h4>
                                     <p className="text-muted-foreground">Soft gray borders and shadows separate content without adding visual noise.</p>
                                 </div>
                             </div>
@@ -195,7 +195,7 @@ const PaletteDisplay = () => {
                         <div className="rounded-3xl border border-border bg-background p-8 shadow-xl relative overflow-hidden">
                             <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
                             <div className="flex justify-between items-center mb-12">
-                                <div className="font-bold text-xl tracking-tight">Product<span className="text-primary">.</span></div>
+                                <div className="font-medium text-xl tracking-tight">Product<span className="text-primary">.</span></div>
                                 <div className="flex gap-4 text-sm font-medium">
                                     <span className="opacity-60">Features</span>
                                     <span className="opacity-60">Pricing</span>
@@ -204,10 +204,10 @@ const PaletteDisplay = () => {
                             </div>
 
                             <div className="space-y-6">
-                                <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wide uppercase">
+                                <div className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium tracking-wide uppercase">
                                     New Release v2.0
                                 </div>
-                                <h1 className="text-4xl font-bold leading-tight">
+                                <h1 className="text-4xl font-medium leading-tight">
                                     Build faster with <br />
                                     <span className="text-primary">intelligent</span> tools.
                                 </h1>

@@ -13,7 +13,7 @@ const BrandMarquee = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden bg-gradient-to-r from-background via-card to-background py-12 border-y border-primary/20">
+    <div className="w-full overflow-hidden bg-white py-24 border-y border-zinc-200 relative z-10">
       <div className="relative flex">
         <motion.div
           className="flex gap-16 pr-16"
@@ -32,12 +32,12 @@ const BrandMarquee = () => {
           {[...brands, ...brands, ...brands].map((brand, index) => (
             <div
               key={index}
-              className="flex items-center justify-center min-w-[140px] h-20 px-6 rounded-xl bg-card/50 border border-primary/10 backdrop-blur-sm grayscale hover:grayscale-0 opacity-70 hover:opacity-100 transition-all duration-300 ease-out"
+              className="flex items-center justify-center min-w-[160px] h-24 px-8 rounded-2xl bg-white border border-zinc-200 transition-all duration-300 ease-out hover:bg-zinc-50 hover:border-zinc-300 hover:shadow-lg"
             >
               <img
                 src={brand.logo}
                 alt={brand.name}
-                className="h-10 w-auto object-contain"
+                className="h-12 w-auto object-contain"
               />
             </div>
           ))}

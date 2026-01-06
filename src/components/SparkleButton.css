@@ -6,8 +6,8 @@
 
 .sparkle-button {
   --active: 0;
-  --bg: hsl(var(--primary));
-  --base: hsl(var(--primary-foreground));
+  --bg: #FF5F15;
+  --base: #ffffff;
 
   cursor: pointer;
   position: relative;
