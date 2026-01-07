@@ -25,6 +25,10 @@ export const supabase = createClient(
 - `package.json` reflects `@react-three/drei: ^9.122.0`.
 
 
+### 4. Configuration
+- Created `.env` with actual Supabase credentials (URL and Anon Key) and Resend API Key.
+- Note: If deploying to Vercel, ensure these environment variables are also added in the Vercel Project Settings.
+
 ## VerificationResults
 
 ### Automated Checks
