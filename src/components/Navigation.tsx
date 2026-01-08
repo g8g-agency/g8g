@@ -89,13 +89,13 @@ const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div className={cn("fixed top-0 w-full z-50 flex justify-center transition-all duration-300", isScrolled ? "pt-0 px-0" : "pt-6 px-4")}>
+    <div className="fixed top-0 w-full z-50 flex justify-center pt-6 px-4">
       <motion.nav
         initial={{ padding: "1rem 2rem", borderRadius: "2rem", maxWidth: "72rem" }}
         animate={{
-          padding: isScrolled ? "1rem 2rem" : "1rem 2rem",
-          borderRadius: navValue ? "2rem 2rem 0 0" : (isScrolled ? "0" : "2rem"),
-          maxWidth: isScrolled ? "100%" : "72rem",
+          padding: isScrolled ? "0.75rem 1.5rem" : "1rem 2rem",
+          borderRadius: navValue ? "2rem 2rem 0 0" : (isScrolled ? "1.5rem" : "2rem"),
+          maxWidth: isScrolled ? "60rem" : "72rem",
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
