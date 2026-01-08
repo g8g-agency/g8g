@@ -41,7 +41,7 @@ export const supabase = createClient(
 ### 6. Branding
 - Updated `index.html` to use `g8g` branding instead of default "Lovable" assets.
 - Changed Favicon to `favicon-infinity-white-cropped.png` (optimized white-orange logo).
-- Enhanced Navigation Bar glassmorphism (opacity increased to 95% to hide underlying content, `backdrop-blur-3xl`, floating pill design on scroll).
+- Enhanced Navigation Bar glassmorphism (opacity 95%, removed blur effect, triggers only after Hero section).
 - Fixed "Explore" CTA button hover effect to ensure text remains visible (forced white text).
 - Removed glowing hover effect from "Explore All" button in "What We Do" section.
 - Updated site Author and Description metadata.
