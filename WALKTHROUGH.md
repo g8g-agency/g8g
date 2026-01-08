@@ -38,6 +38,11 @@ export const supabase = createClient(
   supabase secrets set RESEND_API_KEY=re_dAUDpSVf_4cLkzpRQ92ZTsvG4Tns3r8Jy
   ```
 
+### 6. Branding
+- Updated `index.html` to use `g8g` branding instead of default "Lovable" assets.
+- Changed Favicon to `logo-infinity-v4.png`.
+- Updated site Author and Description metadata.
+
 ## VerificationResults
 
 ### Automated Checks
