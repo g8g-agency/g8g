@@ -40,8 +40,11 @@ export const supabase = createClient(
 
 ### 6. Branding
 - Updated `index.html` to use `g8g` branding instead of default "Lovable" assets.
-- Changed Favicon to `logo-infinity-v4.png`.
+- Changed Favicon to `alive-logo.png` (larger/clearer asset).
 - Updated site Author and Description metadata.
+
+### 7. Build Fixes
+- Resolved `g8gorg/src/App.tsx` build error by installing missing dependency `@vercel/speed-insights`.
 
 ## VerificationResults
 
