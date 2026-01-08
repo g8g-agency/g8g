@@ -1,13 +1,15 @@
+import React from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import ProcessSection from "../components/ProcessSection";
-import ToolboxSection from "../components/ToolboxSection";
-import DetailedProcessSteps from "../components/DetailedProcessSteps";
-import FAQSection from "../components/FAQSection";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
+
+const ProcessSection = React.lazy(() => import("../components/ProcessSection"));
+const ToolboxSection = React.lazy(() => import("../components/ToolboxSection"));
+const DetailedProcessSteps = React.lazy(() => import("../components/DetailedProcessSteps"));
+const FAQSection = React.lazy(() => import("../components/FAQSection"));
 
 
 
@@ -27,6 +29,11 @@ const Process = () => {
               src="/assets/chaos_to_clarity_abstract.png"
               alt="Chaos to Clarity Abstract"
               className="w-full h-full object-cover opacity-80"
+              width="1920"
+              height="1080"
+              // @ts-ignore
+              fetchpriority="high"
+              decoding="async"
             />
             {/* Gradients to merge image with black background seamlessly */}
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent" />
@@ -91,20 +98,19 @@ const Process = () => {
           </div>
         </section>
 
-        {/* Scroll-Based Process Animation */}
-        <ProcessSection />
+        <React.Suspense fallback={<div className="h-96 flex items-center justify-center">Loading Process...</div>}>
+          {/* Scroll-Based Process Animation */}
+          <ProcessSection />
 
-        {/* Highlight: Detailed 5-Step Breakdown */}
-        <DetailedProcessSteps />
+          {/* Highlight: Detailed 5-Step Breakdown */}
+          <DetailedProcessSteps />
 
-        {/* Toolbox Section (Bento Grid) */}
-        <ToolboxSection />
+          {/* Toolbox Section (Bento Grid) */}
+          <ToolboxSection />
 
-
-
-
-        {/* FAQ Section */}
-        <FAQSection />
+          {/* FAQ Section */}
+          <FAQSection />
+        </React.Suspense>
 
         {/* Enhanced CTA */}
         {/* Massive High-Impact CTA */}
@@ -112,7 +118,7 @@ const Process = () => {
 
           {/* Topographical Lines Overlay */}
           <div className="absolute inset-0 mix-blend-overlay opacity-40 pointer-events-none select-none">
-            <img src="/assets/topographical_lines_overlay.png" alt="" className="w-full h-full object-cover" />
+            <img src="/assets/topographical_lines_overlay.png" alt="" className="w-full h-full object-cover" loading="lazy" />
           </div>
 
           {/* Liquid Mesh Glow Effect */}

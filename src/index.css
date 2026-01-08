@@ -473,6 +473,21 @@ a:hover {
   font-weight: var(--weight-semibold);
 }
 
+/*@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
 /* Utilities */
 .text-left {
   text-align: left;

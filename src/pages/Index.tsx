@@ -43,8 +43,7 @@ const Index = () => {
   useEffect(() => {
     // Only show video if not mobile and after a small delay to prioritize LCP
     if (!isMobile) {
-      const timer = setTimeout(() => setShowVideo(true), 100);
-      return () => clearTimeout(timer);
+      setShowVideo(true);
     }
   }, [isMobile]);
 
@@ -62,7 +61,7 @@ const Index = () => {
           {/* Screen 1: Title & Buttons */}
           <div className="h-full flex flex-col justify-center items-center text-center pt-4 pb-12 md:pt-10 md:pb-20">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={isMobile ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
               className="relative -mb-16 md:-mb-32"
@@ -71,7 +70,7 @@ const Index = () => {
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
               className="text-xs md:text-sm tracking-[0.4em] text-muted-foreground mb-4 uppercase font-medium"
@@ -80,7 +79,7 @@ const Index = () => {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
               className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-medium mb-8 leading-tight text-white relative z-20"
