@@ -12,6 +12,11 @@ const InfinityLogo = ({ className }: { className?: string }) => {
             <motion.img
                 src="/logo-infinity-v4.png"
                 alt="Infinity Logo"
+                width="800"
+                height="800"
+                // @ts-ignore - native attribute not in React types yet
+                fetchpriority="high"
+                decoding="async"
                 className="w-full h-full object-contain drop-shadow-[0_0_15px_rgba(255,165,0,0.3)]"
                 animate={{
                     y: [-4, 4, -4],

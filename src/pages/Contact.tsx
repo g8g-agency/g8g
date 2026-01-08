@@ -10,7 +10,9 @@ import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import ClientReviewsSection from "@/components/ClientReviewsSection";
-import { InlineWidget } from "react-calendly";
+import React from "react";
+// import { InlineWidget } from "react-calendly"; // Removed for lazy load
+const CalendlyWidget = React.lazy(() => import("react-calendly").then(module => ({ default: module.InlineWidget })));
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -337,21 +339,23 @@ const Contact = () => {
               <h2 className="text-5xl md:text-6xl font-bold mb-8">
                 Or schedule a call directly
               </h2>
-              <div className="w-full h-[700px] rounded-lg overflow-hidden border border-zinc-800">
-                <InlineWidget
-                  url="https://calendly.com/iamvrshraj"
-                  pageSettings={{
-                    backgroundColor: '050505',
-                    hideEventTypeDetails: false,
-                    hideLandingPageDetails: false,
-                    primaryColor: 'FF5F15',
-                    textColor: 'ffffff'
-                  }}
-                  styles={{
-                    height: '100%',
-                    width: '100%'
-                  }}
-                />
+              <div className="w-full h-[700px] rounded-lg overflow-hidden border border-zinc-800 bg-[#050505] flex items-center justify-center">
+                <React.Suspense fallback={<div className="text-zinc-500 flex items-center gap-2"><Loader2 className="animate-spin w-5 h-5" /> Loading Calendar...</div>}>
+                  <CalendlyWidget
+                    url="https://calendly.com/iamvrshraj"
+                    pageSettings={{
+                      backgroundColor: '050505',
+                      hideEventTypeDetails: false,
+                      hideLandingPageDetails: false,
+                      primaryColor: 'FF5F15',
+                      textColor: 'ffffff'
+                    }}
+                    styles={{
+                      height: '100%',
+                      width: '100%'
+                    }}
+                  />
+                </React.Suspense>
               </div>
             </motion.div>
           </div>

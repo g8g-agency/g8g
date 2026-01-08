@@ -54,12 +54,17 @@ const Navigation = () => {
   const { scrollY } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const [isPending, startTransition] = React.useTransition();
+
   useEffect(() => {
     const unsubscribe = scrollY.on("change", (latest) => {
-      setIsScrolled(latest > window.innerHeight - 100);
+      const newIsScrolled = latest > window.innerHeight - 100;
+      if (newIsScrolled !== isScrolled) {
+        setIsScrolled(newIsScrolled);
+      }
     });
     return () => unsubscribe();
-  }, [scrollY]);
+  }, [scrollY, isScrolled]);
 
   const handleScrollTop = () => {
     window.scrollTo(0, 0);
@@ -115,7 +120,7 @@ const Navigation = () => {
           </Link>
 
           <div className="hidden md:flex items-center space-x-8">
-            <NavigationMenu value={navValue} onValueChange={setNavValue} delayDuration={0}>
+            <NavigationMenu value={navValue} onValueChange={(val) => startTransition(() => setNavValue(val))} delayDuration={0}>
               <NavigationMenuList>
                 {links.map((link) => (
                   <NavigationMenuItem key={link.path} value={link.label}>

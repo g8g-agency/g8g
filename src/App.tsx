@@ -1,3 +1,4 @@
+import React from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -40,11 +41,37 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-        <SpeedInsights />
-        <Analytics />
+        <DeferredScripts />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );
+
+function DeferredScripts() {
+  const [loadScripts, setLoadScripts] = React.useState(false);
+
+  React.useEffect(() => {
+    // Defer loading until browser is idle or after a delay
+    const idleCallback = window.requestIdleCallback ? window.requestIdleCallback : (cb: Function) => setTimeout(cb, 5000);
+
+    const handle = idleCallback(() => {
+      setLoadScripts(true);
+    });
+
+    return () => {
+      if (window.cancelIdleCallback) window.cancelIdleCallback(handle);
+      else clearTimeout(handle);
+    };
+  }, []);
+
+  if (!loadScripts) return null;
+
+  return (
+    <>
+      <SpeedInsights />
+      <Analytics />
+    </>
+  );
+}
 
 export default App;
