@@ -16,6 +16,8 @@ import {
 
 import SparkleButton from "./SparkleButton";
 
+const MobileNav = React.lazy(() => import("./MobileNav"));
+
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
   React.ComponentPropsWithoutRef<"a"> & { title: string; href: string }
@@ -205,43 +207,9 @@ const Navigation = () => {
         </div>
 
         {/* Mobile Navigation */}
-        {
-          isOpen && (
-            <div className="md:hidden py-4 space-y-4 border-t border-white/10 mt-4">
-              {links.map((link) => (
-                <div key={link.path}>
-                  <Link
-                    to={link.path}
-                    className={`block text-sm font-medium transition-colors mb-2 ${isActive(link.path) ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    onClick={() => { setIsOpen(false); handleScrollTop(); }}
-                  >
-                    {link.label}
-                  </Link>
-                  {link.children && (
-                    <div className="pl-4 space-y-2 border-l border-white/10 ml-2">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.title}
-                          to={child.href}
-                          className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                          onClick={() => { setIsOpen(false); handleScrollTop(); }}
-                        >
-                          {child.title}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              <Button asChild className="w-full bg-[#FF5F15] hover:bg-[#FF5F15]/90 text-white rounded-full border-none">
-                <Link to="/contact" onClick={() => { setIsOpen(false); handleScrollTop(); }}>
-                  Start Project
-                </Link>
-              </Button>
-            </div>
-          )
-        }
+        <React.Suspense fallback={null}>
+          {isOpen && <MobileNav isOpen={isOpen} setIsOpen={setIsOpen} />}
+        </React.Suspense>
       </motion.nav >
     </div >
   );

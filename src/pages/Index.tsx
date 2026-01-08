@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+// import Footer from "@/components/Footer"; // Lazy loaded
 import {
   Zap,
   Rocket,
@@ -20,7 +20,7 @@ import {
 import { motion } from "framer-motion";
 import FlipCard from "@/components/FlipCard";
 import SectionHeader from "@/components/SectionHeader";
-import BrandMarquee from "@/components/BrandMarquee";
+// import BrandMarquee from "@/components/BrandMarquee"; // Lazy loaded
 import InfinityLogo from "@/components/InfinityLogo";
 import React, { Suspense, useEffect, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -31,6 +31,8 @@ const WhatWeDoSection = React.lazy(() => import("@/components/WhatWeDoSection"))
 const WhyChooseUsSection = React.lazy(() => import("@/components/WhyChooseUsSection"));
 const CaseStudiesSection = React.lazy(() => import("@/components/CaseStudiesSection"));
 const GetInTouchSection = React.lazy(() => import("@/components/GetInTouchSection"));
+const BrandMarquee = React.lazy(() => import("@/components/BrandMarquee"));
+const Footer = React.lazy(() => import("@/components/Footer"));
 
 const LoadingFallback = () => <div className="min-h-[50vh] flex items-center justify-center text-muted-foreground">Loading...</div>;
 
@@ -51,7 +53,7 @@ const Index = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative z-0 min-h-screen bg-black flex flex-col">
+      <section className="relative z-0 min-h-[100dvh] bg-black flex flex-col">
         {/* Background Glow */}
         <div className="absolute inset-0 radial-glow opacity-30 pointer-events-none" />
 
@@ -215,8 +217,10 @@ const Index = () => {
         {/* Spacer */}
         <div className="h-24 md:h-32 bg-background" />
 
-        {/* Brand Marquee */}
-        <BrandMarquee />
+        <Suspense fallback={<div className="h-24" />}>
+          {/* Brand Marquee */}
+          <BrandMarquee />
+        </Suspense>
 
         <Suspense fallback={<LoadingFallback />}>
           {/* Why Choose Us Section */}
@@ -236,7 +240,9 @@ const Index = () => {
           <GetInTouchSection />
         </Suspense>
 
-        <Footer />
+        <Suspense fallback={<div className="h-10" />}>
+          <Footer />
+        </Suspense>
       </div>
     </div >
   );

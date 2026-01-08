@@ -14,6 +14,7 @@ const InfinityLogo = ({ className }: { className?: string }) => {
                 alt="Infinity Logo"
                 width="800"
                 height="800"
+                sizes="(max-width: 768px) 100vw, 50vw"
                 // @ts-ignore - native attribute not in React types yet
                 fetchpriority="high"
                 decoding="async"
