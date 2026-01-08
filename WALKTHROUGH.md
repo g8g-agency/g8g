@@ -40,7 +40,7 @@ export const supabase = createClient(
 
 ### 6. Branding
 - Updated `index.html` to use `g8g` branding instead of default "Lovable" assets.
-- Changed Favicon to `infinity-logo.png` (full orange logo).
+- Changed Favicon to `favicon-infinity-orange.png` (user-provided orange infinity asset).
 - Updated site Author and Description metadata.
 
 ### 7. Build Fixes
