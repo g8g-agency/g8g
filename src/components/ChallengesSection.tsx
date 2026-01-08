@@ -133,12 +133,7 @@ const ChallengeCard = ({
         >
             <motion.div
                 style={{
-                    scale,
-                    opacity,
-                    // filter: blur, // Removed visual blur effect
-                    rotateX,
-                    y,
-                    willChange: "transform, opacity"
+                    willChange: "transform"
                 }}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
