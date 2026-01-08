@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, Wallet, Clock, Layers } from "lucide-react";
 import React, { useRef } from "react";
 import TypewriterText from "@/components/TypewriterText";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const challenges = [
     {
@@ -61,6 +62,8 @@ const ChallengeCard = ({
     const [isPlaying, setIsPlaying] = React.useState(false);
     const [isMuted, setIsMuted] = React.useState(true);
     const [userPaused, setUserPaused] = React.useState(false);
+
+    const isMobile = useIsMobile();
 
     const { scrollYProgress } = useScroll({
         target: container,
@@ -128,12 +131,17 @@ const ChallengeCard = ({
                 position: "sticky",
                 top: "120px",
                 marginBottom: "10vh",
-                willChange: "transform",
+                willChange: isMobile ? "auto" : "transform",
             }}
         >
             <motion.div
                 style={{
-                    willChange: "transform"
+                    scale: isMobile ? 1 : scale,
+                    opacity: isMobile ? 1 : opacity,
+                    rotateX: isMobile ? 0 : rotateX,
+                    y: isMobile ? 0 : y,
+                    transformPerspective: 1000,
+                    willChange: isMobile ? "auto" : "transform"
                 }}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}

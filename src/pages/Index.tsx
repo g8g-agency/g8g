@@ -22,13 +22,30 @@ import FlipCard from "@/components/FlipCard";
 import SectionHeader from "@/components/SectionHeader";
 import BrandMarquee from "@/components/BrandMarquee";
 import InfinityLogo from "@/components/InfinityLogo";
-import ChallengesSection from "@/components/ChallengesSection";
-import WhatWeDoSection from "@/components/WhatWeDoSection";
-import WhyChooseUsSection from "@/components/WhyChooseUsSection";
-import CaseStudiesSection from "@/components/CaseStudiesSection";
-import GetInTouchSection from "@/components/GetInTouchSection";
+import React, { Suspense, useEffect, useState } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+// Lazy load heavy below-the-fold sections
+const ChallengesSection = React.lazy(() => import("@/components/ChallengesSection"));
+const WhatWeDoSection = React.lazy(() => import("@/components/WhatWeDoSection"));
+const WhyChooseUsSection = React.lazy(() => import("@/components/WhyChooseUsSection"));
+const CaseStudiesSection = React.lazy(() => import("@/components/CaseStudiesSection"));
+const GetInTouchSection = React.lazy(() => import("@/components/GetInTouchSection"));
+
+const LoadingFallback = () => <div className="min-h-[50vh] flex items-center justify-center text-muted-foreground">Loading...</div>;
 
 const Index = () => {
+  const isMobile = useIsMobile();
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    // Only show video if not mobile and after a small delay to prioritize LCP
+    if (!isMobile) {
+      const timer = setTimeout(() => setShowVideo(true), 100);
+      return () => clearTimeout(timer);
+    }
+  }, [isMobile]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
@@ -103,15 +120,17 @@ const Index = () => {
           {/* Left Column - Video (Sticky) */}
           <div className="hidden lg:flex w-1/2 h-screen sticky top-0 items-center justify-start py-10 pr-10 pl-0 border-r border-white/10 bg-black">
             <div className="w-full aspect-[3/2] rounded-[1.5rem] overflow-hidden border border-white/10 shadow-2xl relative bg-black/50">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-contain"
-              >
-                <source src="/videos/homepage-video-new.mp4" type="video/mp4" />
-              </video>
+              {showVideo && (
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-contain"
+                >
+                  <source src="/videos/homepage-video-new.mp4" type="video/mp4" />
+                </video>
+              )}
             </div>
           </div>
 
@@ -185,12 +204,13 @@ const Index = () => {
 
 
       <div className="relative z-10 bg-background">
+        <Suspense fallback={<LoadingFallback />}>
+          {/* ChallengesSection */}
+          <ChallengesSection />
 
-        {/* Challenges Section */}
-        <ChallengesSection />
-
-        {/* What We Do Section */}
-        <WhatWeDoSection />
+          {/* What We Do Section */}
+          <WhatWeDoSection />
+        </Suspense>
 
         {/* Spacer */}
         <div className="h-24 md:h-32 bg-background" />
@@ -198,19 +218,23 @@ const Index = () => {
         {/* Brand Marquee */}
         <BrandMarquee />
 
-        {/* Why Choose Us Section */}
-        <WhyChooseUsSection />
+        <Suspense fallback={<LoadingFallback />}>
+          {/* Why Choose Us Section */}
+          <WhyChooseUsSection />
 
-        {/* Case Studies Section */}
-        <CaseStudiesSection />
+          {/* Case Studies Section */}
+          <CaseStudiesSection />
+        </Suspense>
 
 
 
         {/* Spacer */}
         <div className="h-24 md:h-32" />
 
-        {/* CTA Section */}
-        <GetInTouchSection />
+        <Suspense fallback={<LoadingFallback />}>
+          {/* CTA Section */}
+          <GetInTouchSection />
+        </Suspense>
 
         <Footer />
       </div>
