@@ -29,12 +29,22 @@ export const supabase = createClient(
 - Created `.env` with actual Supabase credentials (URL and Anon Key) and Resend API Key.
 - Note: If deploying to Vercel, ensure these environment variables are also added in the Vercel Project Settings.
 
+### 5. Deployment Fixes
+- Added `vercel.json` to fix 404 errors on refresh (SPA routing).
+- **CRITICAL**: You must deploy the Supabase Edge Function for emails to work:
+  ```bash
+  supabase functions deploy send-welcome-email
+  # Make sure to set the secret for the function too:
+  supabase secrets set RESEND_API_KEY=re_dAUDpSVf_4cLkzpRQ92ZTsvG4Tns3r8Jy
+  ```
+
 ## VerificationResults
 
 ### Automated Checks
 - `npm run dev -- --port 3004` started successfully.
 - Browser successfully loaded `http://localhost:3004`.
 - Console logs confirmed no critical errors.
+- `git push` confirmed repository is up-to-date with remote.
 
 ### Visual Verification
 ![Application Running](/C:/Users/user/.gemini/antigravity/brain/a47b2f7f-ce81-46f9-bb25-533f8ff93e82/localhost_3004_check_1767811320934.png)
