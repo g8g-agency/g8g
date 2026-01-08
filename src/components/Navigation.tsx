@@ -56,7 +56,7 @@ const Navigation = () => {
 
   useEffect(() => {
     const unsubscribe = scrollY.on("change", (latest) => {
-      setIsScrolled(latest > 50);
+      setIsScrolled(latest > window.innerHeight - 100);
     });
     return () => unsubscribe();
   }, [scrollY]);
@@ -99,8 +99,8 @@ const Navigation = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={cn(
-          "backdrop-blur-xl border border-border/50 shadow-sm w-full relative transition-colors duration-300",
-          navValue ? "bg-background/95 text-black border-transparent" : "bg-background/80 text-black"
+          "border border-border/50 shadow-sm w-full relative transition-colors duration-300",
+          navValue ? "bg-background/95 text-black border-transparent" : "bg-background/95 text-black"
         )}
       >
         <div className="flex items-center justify-between">

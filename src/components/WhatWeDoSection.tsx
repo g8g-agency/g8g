@@ -144,7 +144,7 @@ const WhatWeDoSection = () => {
 
                             <div className="mt-auto hidden lg:block">
                                 <Link to="/contact">
-                                    <button className="button button-primary button-small flex items-center gap-2">
+                                    <button className="button button-primary button-small flex items-center gap-2 hover:!shadow-none hover:!transform-none">
                                         Explore All
                                         <ArrowRight className="w-4 h-4 ml-1" />
                                     </button>

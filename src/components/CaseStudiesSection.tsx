@@ -164,7 +164,7 @@ const CaseStudiesSection = () => {
                             <div className="mt-4">
                                 <Button
                                     asChild
-                                    className="bg-[#FF5F15] hover:bg-[#FF5F15]/90 text-white rounded-full px-8 py-7 text-xs font-bold tracking-widest uppercase transition-all shadow-none"
+                                    className="bg-[#FF5F15] hover:bg-[#FF5F15]/90 text-white hover:text-white rounded-full px-8 py-7 text-xs font-bold tracking-widest uppercase transition-all shadow-none"
                                 >
                                     <Link to="/portfolio">
                                         <span className="mr-3">Explore</span>
