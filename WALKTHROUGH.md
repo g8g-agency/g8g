@@ -41,7 +41,7 @@ export const supabase = createClient(
 ### 6. Branding
 - Updated `index.html` to use `g8g` branding instead of default "Lovable" assets.
 - Changed Favicon to `favicon-infinity-white-cropped.png` (optimized white-orange logo).
-- Enhanced Navigation Bar glassmorphism (reduced opacity to 60%, transitions to full-width on scroll).
+- Enhanced Navigation Bar glassmorphism (reduced opacity to 70%, `backdrop-blur-3xl`, transitions to full-width on scroll).
 - Updated site Author and Description metadata.
 
 ### 7. Build Fixes
