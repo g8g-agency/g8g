@@ -56,7 +56,7 @@ const Navigation = () => {
 
   useEffect(() => {
     const unsubscribe = scrollY.on("change", (latest) => {
-      setIsScrolled(latest > 50);
+      setIsScrolled(latest > window.innerHeight - 100);
     });
     return () => unsubscribe();
   }, [scrollY]);
