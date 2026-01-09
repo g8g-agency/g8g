@@ -1,56 +1,45 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { BrowserRouter } from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
-import Index from "./pages/Index";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import ProductDesign from "./pages/ProductDesign";
-import Portfolio from "./pages/Portfolio";
-import Process from "./pages/Process";
-import Contact from "./pages/Contact";
+import { Loader2 } from "lucide-react";
+import ScrollToTop from "./components/ScrollToTop";
+import { useIsMobile } from "./hooks/useIsMobile";
 
-import PaletteDisplay from "./pages/PaletteDisplay";
-import NotFound from "./pages/NotFound";
+const DesktopLayout = React.lazy(() => import("./layouts/DesktopLayout"));
+const MobileLayout = React.lazy(() => import("./layouts/MobileLayout"));
+
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
 
 const queryClient = new QueryClient();
 
-import ScrollToTop from "./components/ScrollToTop";
+const AppContent = () => {
+  const isMobile = useIsMobile();
+  useSmoothScroll(); // Activate global smooth scroll
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/product-design" element={<ProductDesign />} />
-          <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/process" element={<Process />} />
-          <Route path="/contact" element={<Contact />} />
-
-          <Route path="/palette" element={<PaletteDisplay />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <DeferredScripts />
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+  // Strict conditional rendering
+  // If isMobile is true, DesktopLayout is NEVER requested
+  return (
+    <React.Suspense
+      fallback={
+        <div className="h-screen w-screen flex items-center justify-center bg-background">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      }
+    >
+      {isMobile ? <MobileLayout /> : <DesktopLayout />}
+    </React.Suspense>
+  );
+};
 
 function DeferredScripts() {
-  const [loadScripts, setLoadScripts] = React.useState(false);
+  const [loadScripts, setLoadScripts] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     // Defer loading until browser is idle or after a delay
     const idleCallback = window.requestIdleCallback ? window.requestIdleCallback : (cb: Function) => setTimeout(cb, 5000);
 
@@ -73,5 +62,19 @@ function DeferredScripts() {
     </>
   );
 }
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <ScrollToTop />
+        <AppContent />
+        <DeferredScripts />
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
 
 export default App;
