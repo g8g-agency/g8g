@@ -17,9 +17,9 @@ export default defineConfig(({ mode }) => ({
             if (
               id.includes("three") ||
               id.includes("@react-three") ||
-              id.includes("gsap")
+              id.includes("lenis")
             ) {
-              return "vendor-3d";
+              return "vendor-heavy";
             }
           }
         },

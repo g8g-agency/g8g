@@ -8,18 +8,21 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import { Loader2 } from "lucide-react";
 import ScrollToTop from "./components/ScrollToTop";
-import { useDeviceDetection } from "./hooks/useDeviceDetection";
+import { useIsMobile } from "./hooks/useIsMobile";
 
 const DesktopLayout = React.lazy(() => import("./layouts/DesktopLayout"));
 const MobileLayout = React.lazy(() => import("./layouts/MobileLayout"));
 
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
+
 const queryClient = new QueryClient();
 
 const AppContent = () => {
-  const { isMobile, isDesktop } = useDeviceDetection();
+  const isMobile = useIsMobile();
+  useSmoothScroll(); // Activate global smooth scroll
 
-  // If strict separation is needed, we can purely render one or the other.
-  // Using Suspense to handle the lazy load state.
+  // Strict conditional rendering
+  // If isMobile is true, DesktopLayout is NEVER requested
   return (
     <React.Suspense
       fallback={
