@@ -3,111 +3,9 @@ import { Mail, Phone, Linkedin } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Footer = () => {
-  const footerLinks = {
-    company: [
-      { label: "Terms & Conditions", path: "/terms" },
-      { label: "Privacy Policy", path: "/privacy" },
-    ],
-    product: [
-      { label: "Integrations", path: "/integrations" },
-      { label: "Plans & Pricing", path: "/pricing" },
-      { label: "AI Agent for Support", path: "/support-agent" },
-      { label: "AI Agent for Revenue", path: "/revenue-agent" },
-      { label: "Help Center", path: "/help" },
-    ],
-    resources: [
-      { label: "Blog", path: "/blog" },
-      { label: "Integrations", path: "/integrations" },
-      { label: "Case Studies", path: "/case-studies" },
-
-    ],
-    partnerships: [
-      { label: "Partners Program", path: "/partners" },
-      { label: "Referral Program", path: "/referral" },
-    ],
-  };
-
   return (
     <footer className="bg-black text-white pt-20 pb-10 border-t border-white/10">
       <div className="container mx-auto px-4">
-        {/* Links Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
-          {/* Company */}
-          <div>
-            <h3 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-6">
-              Company
-            </h3>
-            <ul className="space-y-4">
-              {footerLinks.company.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-white/80 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Product */}
-          <div>
-            <h3 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-6">
-              Product
-            </h3>
-            <ul className="space-y-4">
-              {footerLinks.product.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-white/80 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h3 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-6">
-              Resources
-            </h3>
-            <ul className="space-y-4">
-              {footerLinks.resources.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-white/80 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Partnerships */}
-          <div>
-            <h3 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-6">
-              Partnerships
-            </h3>
-            <ul className="space-y-4">
-              {footerLinks.partnerships.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    to={link.path}
-                    className="text-sm text-white/80 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
 
         {/* Social Icons */}
         <div className="flex justify-center gap-6 mb-16">
@@ -148,9 +46,7 @@ const Footer = () => {
             <Link to="/sitemap" className="hover:text-white transition-colors">
               Sitemap
             </Link>
-            <Link to="/signup" className="hover:text-white transition-colors">
-              Sign Up
-            </Link>
+
             <Link to="/contact" className="hover:text-white transition-colors">
               Contact Sales
             </Link>

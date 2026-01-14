@@ -70,17 +70,17 @@ const Index = () => {
                 <InfinityLogo className="w-auto h-56 md:h-[26rem] relative z-10" />
               </motion.div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
+              <motion.h1
+                initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-                className="text-xs md:text-sm tracking-[0.4em] text-muted-foreground mb-4 uppercase font-medium"
+                className="text-sm md:text-base tracking-[0.3em] text-[#FF5F15] mb-4 uppercase font-bold"
               >
-                Product Development Partner
-              </motion.p>
+                SaaS Product Strategy & MVP Development
+              </motion.h1>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+              <motion.h2
+                initial={isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
                 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-medium mb-8 leading-tight text-white relative z-20"
@@ -88,7 +88,7 @@ const Index = () => {
                 Turning <span className="text-white">Great Ideas</span>
                 <br />
                 Into <span className="text-white">Great Products</span>
-              </motion.h1>
+              </motion.h2>
 
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -139,7 +139,7 @@ const Index = () => {
             {/* Right Column - Mission Text (Scrollable) */}
             <div className="w-full lg:w-1/2 flex flex-col justify-start p-6 md:p-8 lg:p-10 text-left pt-20 pb-20">
               <h2 className="text-3xl lg:text-5xl font-medium text-white mb-12 leading-tight">
-                Build scalable web apps, stunning UI/UX, and complete digital products
+                End-to-End Product Design & Engineering Services
               </h2>
 
               <div className="space-y-16">

@@ -48,19 +48,19 @@ export default function MobileHero() {
 
                 {/* Text Content */}
                 <div className="space-y-4">
-                    <motion.p
-                        variants={staggerItem}
-                        className="text-white/40 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase"
-                    >
-                        Product Development Partner
-                    </motion.p>
-
                     <motion.h1
+                        variants={staggerItem}
+                        className="text-[#FF5F15] text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase"
+                    >
+                        SaaS Product Strategy & MVP Development
+                    </motion.h1>
+
+                    <motion.h2
                         variants={staggerItem}
                         className="text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1]"
                     >
                         Turning Great Ideas Into Great Products
-                    </motion.h1>
+                    </motion.h2>
                 </div>
 
                 {/* Actions */}

@@ -292,9 +292,9 @@ const ChallengesSection = () => {
                         className="flex flex-col gap-4"
                     >
                         <h2 className="text-5xl md:text-7xl lg:text-8xl font-medium text-black tracking-tighter">
-                            <TypewriterText text="The Innovation " />
+                            <TypewriterText text="Eliminate " />
                             <span className="text-zinc-400">
-                                <TypewriterText text="Paradox" delay={1} />
+                                <TypewriterText text="Development Risk" delay={1} />
                             </span>
                         </h2>
                         <p className="text-xl md:text-2xl text-zinc-500 max-w-2xl leading-relaxed">
