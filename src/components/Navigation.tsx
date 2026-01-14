@@ -16,7 +16,7 @@ import {
 
 import SparkleButton from "./SparkleButton";
 
-const MobileNav = React.lazy(() => import("./MobileNav"));
+
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
@@ -50,7 +50,6 @@ const ListItem = React.forwardRef<
 ListItem.displayName = "ListItem";
 
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [navValue, setNavValue] = useState("");
   const location = useLocation();
   const { scrollY } = useScroll();
@@ -196,20 +195,7 @@ const Navigation = () => {
             <SparkleButton to="/contact" className="!py-2 !px-5 text-sm" onClick={handleScrollTop}>Start Project</SparkleButton>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className={cn("md:hidden text-black")}
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
-
-        {/* Mobile Navigation */}
-        <React.Suspense fallback={null}>
-          {isOpen && <MobileNav isOpen={isOpen} setIsOpen={setIsOpen} />}
-        </React.Suspense>
       </motion.nav >
     </div >
   );
