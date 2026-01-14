@@ -1,4 +1,4 @@
-import Navigation from "@/components/Navigation";
+
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Eye, Users } from "lucide-react";
@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 const About = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <Navigation />
+
 
       <main className="flex-1 pt-24">
         {/* Hero */}

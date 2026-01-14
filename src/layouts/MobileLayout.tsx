@@ -1,50 +1,31 @@
+import { useLocation } from "react-router-dom";
 import AppRoutes from "../AppRoutes";
-import MobileMenuOverlay from "@/components/MobileMenuOverlay";
+import MobileNav from "@/components/mobile/MobileNav";
+import MobileHero from "@/components/mobile/MobileHero";
+import { AnimatePresence, motion } from "framer-motion";
 
 const MobileLayout = () => {
+    const location = useLocation();
+    const isHome = location.pathname === "/";
+
     return (
-        <div className="mobile-layout relative min-h-[100dvh] bg-black text-white overflow-x-hidden">
-            {/* Background Video */}
-            <div className="fixed inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
-                <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="w-full h-full object-cover"
-                >
-                    {/* Using homepage-video-new.mp4 as it seems to be the main brand video */}
-                    <source src="/videos/homepage-video-new.mp4" type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-            </div>
+        <div className="mobile-layout relative min-h-[100dvh] bg-black text-white w-full overflow-x-hidden selection:bg-orange-500/30">
 
-            {/* Main Container */}
-            <div className="relative z-10 flex flex-col">
-                {/* Hero Section */}
-                <section className="h-[90dvh] flex flex-col justify-end px-5 pb-12">
-                    {/* Brand/Tagline - Phenomenon Style */}
-                    <h1 className="text-[13vw] leading-[0.9] tracking-tighter font-bold uppercase mb-6">
-                        Future
-                        <br />
-                        <span className="text-muted-foreground">Is Here</span>
-                    </h1>
+            {/* Main Content Wrapper */}
+            <main className="relative w-full z-10 pb-28"> {/* Increased padding for bottom dock */}
+                {isHome && <MobileHero />}
 
-                    <p className="text-[1.125rem] text-muted-foreground max-w-[80%] leading-relaxed">
-                        We build high-performance digital products that scale with your vision.
-                    </p>
-                </section>
-
-                {/* Content Wrapper */}
-                <div className="bg-black/80 backdrop-blur-md min-h-screen px-5 pt-10">
+                {/* Page Content */}
+                <div className={isHome ? "relative z-20 bg-background -mt-6 pt-10 rounded-t-[2.5rem] border-t border-white/10 shadow-[0_-10px_40px_-5px_rgba(0,0,0,0.8)]" : "pt-safe"}>
                     <AppRoutes />
                 </div>
-            </div>
+            </main>
 
-            {/* Menu Overlay */}
-            <MobileMenuOverlay />
+            {/* Floating Navigation Dock */}
+            <MobileNav />
         </div>
     );
 };
 
 export default MobileLayout;
+

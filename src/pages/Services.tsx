@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion, useScroll, useTransform } from "framer-motion";
-import Navigation from "@/components/Navigation";
+
 import Footer from "@/components/Footer";
 import FlipCard from "@/components/FlipCard";
 import ProductDesignStickyScroll from "@/components/ProductDesignStickyScroll";
@@ -180,7 +180,7 @@ const Services = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-foreground font-sans">
-      <Navigation />
+
 
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>

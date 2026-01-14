@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import Navigation from "@/components/Navigation";
+
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -168,7 +168,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#050505] text-white">
-      <Navigation />
+
 
       <main className="flex-1 pt-24 md:pt-32">
         <section

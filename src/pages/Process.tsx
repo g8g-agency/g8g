@@ -1,5 +1,4 @@
 import React from "react";
-import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -17,7 +16,7 @@ const Process = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-black text-white selection:bg-[#FF5F15] selection:text-white">
-      <Navigation />
+
 
       <main className="flex-1">
         {/* Hero Section - Chaos to Clarity */}

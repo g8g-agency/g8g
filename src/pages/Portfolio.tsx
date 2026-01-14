@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Footer from "@/components/Footer";
-import Navigation from "@/components/Navigation";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
@@ -235,7 +235,7 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col font-sans text-foreground">
-      <Navigation />
+
 
       <main className="flex-1 pt-32 pb-24 px-6 md:px-12 lg:px-20 max-w-[1920px] mx-auto w-full">
         {/* Header */}
